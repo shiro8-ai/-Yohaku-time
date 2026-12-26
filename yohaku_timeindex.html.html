@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111923">
+<title>余白時間 — YOHAKU TIME</title>
+<style>
+:root{--bg:#101820;--panel:#18242e;--panel2:#202f3a;--ink:#e4e9e9;--muted:#91a0a5;--line:#34434b;--blue:#91b9c5;--gold:#c7b995;--red:#bd8e87}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263944 0,#101820 60%);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.app{max-width:900px;margin:auto;padding:24px 18px 38px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:5px 0 16px;margin-bottom:28px}
+.brand{letter-spacing:.22em;font-size:12px;color:var(--blue)}.subbrand{font-size:10px;color:var(--muted);letter-spacing:.12em;margin-top:4px}
+.sound{background:none;border:1px solid var(--line);border-radius:20px;padding:7px 12px;color:var(--muted);font-size:11px}
+h1{font-size:clamp(28px,6vw,46px);font-weight:400;letter-spacing:.14em;margin:0 0 8px}
+.lead{color:var(--muted);font-size:13px;line-height:1.9;max-width:590px}
+.screen{flex:1;display:flex;flex-direction:column;justify-content:center}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0}
+.mode{min-height:118px;text-align:left;background:linear-gradient(145deg,#1d2b35,#15212a);border:1px solid var(--line);border-radius:12px;padding:18px;transition:.2s}
+.mode:hover{border-color:#7899a4;transform:translateY(-2px)}.mode b{display:block;font-size:15px;letter-spacing:.08em;font-weight:500}.mode span{display:block;color:var(--muted);font-size:12px;line-height:1.7;margin-top:9px}
+.note{border-left:2px solid var(--gold);padding:8px 14px;color:#b9c2c1;font-size:12px;line-height:1.8;margin-top:6px}
+.panel{background:rgba(24,36,46,.9);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.panelhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}
+.kicker{font-size:10px;color:var(--blue);letter-spacing:.2em}.muted{color:var(--muted)}
+.tasklist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.task{border:1px solid #53636a;background:#202f3a;border-radius:8px;padding:9px 11px;font-size:12px;color:#e0e6e4}
+.task.selected{border-color:var(--gold);background:#34372f;color:#fff}.task:disabled{opacity:.35;cursor:default}
+.timeline{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.slot{min-height:88px;border:1px dashed #52616a;border-radius:8px;background:#111c24;padding:7px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.slot small{font-size:9px;color:var(--muted)}.slot strong{font-size:11px;font-weight:500;overflow-wrap:anywhere}.slot.filled{border-style:solid;border-color:#7899a4;background:#20323b}.slot.fixed{border-style:solid;border-color:#887f68;background:#302f29}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.primary,.secondary{border-radius:8px;padding:11px 16px;font-size:12px}
+.primary{background:#9bbbc4;color:#102029;border:1px solid #9bbbc4}.secondary{background:transparent;border:1px solid var(--line);color:#c2cccb}
+.message{min-height:42px;color:#c6c9c1;font-size:12px;line-height:1.8;margin-top:12px}
+.progress{height:3px;background:#293740;border-radius:5px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.bigtime{font-size:clamp(32px,8vw,58px);letter-spacing:.12em;font-weight:300;color:#dce5e2;text-align:center;margin:24px 0 6px}
+.center{text-align:center}.scene{height:210px;border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(#1a2934,#121d25);margin:18px 0}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#101820 100%),repeating-linear-gradient(90deg,transparent 0 12%,rgba(175,200,205,.04) 12.2% 12.5%)}
+.moon{position:absolute;width:52px;height:52px;border-radius:50%;background:#b6c4bf;right:18%;top:28px;box-shadow:0 0 35px #a6c1c255}
+.bench{position:absolute;bottom:42px;left:36%;width:28%;height:8px;background:#65747a;border-radius:2px;box-shadow:0 12px 0 -2px #65747a}
+.bench:before,.bench:after{content:"";position:absolute;top:8px;width:4px;height:28px;background:#65747a}.bench:before{left:15%}.bench:after{right:15%}
+.stationline{position:absolute;bottom:27px;left:0;right:0;height:1px;background:#60717a;opacity:.55}
+.footer{border-top:1px solid var(--line);padding-top:13px;margin-top:25px;color:#77868b;font-size:10px;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:560px){.app{padding:17px 13px 26px}.modes{gap:8px}.mode{padding:14px;min-height:108px}.panel{padding:13px}.slot{min-height:78px}.slot strong{font-size:10px}.footer{font-size:9px}}
+</style>
+</head>
+<body><div class="app">
+<header class="top"><div><div class="brand">YOHAKU TIME</div><div class="subbrand">余白時間 — 時間を無駄にしないために、時間を使う。</div></div><button class="sound" id="homeBtn">⌂ MENU</button></header>
+<main class="screen" id="view"></main>
+<footer class="footer"><span>NO RANKING / NO DAILY BONUS / NO RUSH</span><span>ひとり用・オフライン</span></footer>
+</div>
+<script>
+const view=document.getElementById('view');
+const homeBtn=document.getElementById('homeBtn');
+let mode='',selected=null,placed={},idleStart=0,idleTimer=null,elapsed=0;
+const modes=[
+ ['NORMAL DAY','一日の予定を組み立てる。すべてを達成する必要はない。'],
+ ['LAST TRAIN','終電までの時間。移動と待ち時間を考える。'],
+ ['UNSCHEDULED','予定のない場所に、ただ留まる。'],
+ ['CONTRADICTION','両立しない条件を眺め、自分なりの形を探す。']
+];
+function home(){clearInterval(idleTimer);mode='';view.innerHTML=`<div><div class="kicker">A SMALL GAME ABOUT TIME</div><h1>余白時間</h1><p class="lead">時間は有限だ。だから大切に使う。<br>けれど、大切に使うことと、隙間なく使うことは同じだろうか。</p><div class="modes">${modes.map((m,i)=>`<button class="mode" data-mode="${i}"><b>${m[0]}</b><span>${m[1]}</span></button>`).join('')}</div><div class="note">このゲームに、唯一の正解やランキングはありません。<br>予定を埋めても、空白を残しても、一日は終わります。</div></div>`;
+view.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(+b.dataset.mode));}
+function start(n){mode=['normal','last','idle','contra'][n];selected=null;placed={};if(mode==='idle'){idle();return} puzzle();}
+function puzzle(){
+let title=mode==='normal'?'NORMAL DAY':mode==='last'?'LAST TRAIN':'CONTRADICTION';
+let desc=mode==='normal'?'午前の予定を、無理のない順番に置いてください。空白は残しても構いません。':mode==='last'?'終電までの4時間。移動を含めて、行きたい場所を選んでください。':'同じ時間帯に置けない予定が並んでいます。何を残すかは自由です。';
+let tasks=mode==='normal'?[['朝食',1],['通学',1],['講義',2],['昼食',1],['友人と話す',2],['買い物',1]]:mode==='last'?[['駅まで歩く',1],['本屋に寄る',2],['誰かに会う',2],['遠回りする',2],['帰宅する',1]]:[['約束を守る',2],['ひとりで過ごす',2],['用事を済ませる',1],['何もしない',2],['誰かを待つ',2]];
+window.currentTasks=tasks;
+view.innerHTML=`<div><div class="kicker">${title}</div><h1>${title==='NORMAL DAY'?'今日の予定':title==='LAST TRAIN'?'終電まで':'両立しない予定'}</h1><p class="lead">${desc}</p><section class="panel"><div class="panelhead"><span class="kicker">TASKS / 選択してから空き枠を選ぶ</span><span class="muted" id="count">0 / 8</span></div><div class="tasklist" id="tasks">${tasks.map((t,i)=>`<button class="task" data-task="${i}">${t[0]} · ${t[1]*30}分</button>`).join('')}</div><div class="kicker" style="margin:20px 0 9px">TIME LINE / 08:00 — 12:00</div><div class="timeline" id="timeline">${Array.from({length:8},(_,i)=>`<button class="slot" data-slot="${i}"><small>${String(8+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}</small><strong>余白</strong></button>`).join('')}</div><div class="progress"><i id="bar"></i></div><div class="actions"><button class="primary" id="finish">この一日にする</button><button class="secondary" id="clear">配置をリセット</button></div><div class="message" id="msg">予定を選び、置きたい時間を選択してください。長い予定は連続した枠を使います。</div></section></div>`;
+view.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>{selected=+b.dataset.task;view.querySelectorAll('.task').forEach(x=>x.classList.toggle('selected',+x.dataset.task===selected));document.getElementById('msg').textContent=`「${tasks[selected][0]}」を置く場所を選んでください。`;});
+view.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>place(+b.dataset.slot));
+document.getElementById('clear').onclick=()=>{placed={};selected=null;puzzle();};
+document.getElementById('finish').onclick=finish;
+}
+function place(slot){
+if(selected===null){document.getElementById('msg').textContent='先に予定を選んでください。';return}
+let t=window.currentTasks[selected],len=t[1];
+if(slot+len>8){document.getElementById('msg').textContent='その予定は時間枠に収まりません。';return}
+for(let j=slot;j<slot+len;j++)if(placed[j]!==undefined){document.getElementById('msg').textContent='そこには別の予定があります。';return}
+for(let j=slot;j<slot+len;j++)placed[j]={task:selected,start:slot};
+selected=null;renderSlots();
+}
+function renderSlots(){
+let tasks=window.currentTasks;
+view.querySelectorAll('.slot').forEach((b,i)=>{let p=placed[i];b.classList.toggle('filled',!!p);b.innerHTML=`<small>${String(8+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}</small><strong>${p?(p.start===i?tasks[p.task][0]:'···'):'余白'}</strong>`;b.onclick=()=>{if(p){let st=p.start,len=tasks[p.task][1];for(let j=st;j<st+len;j++)delete placed[j];renderSlots();}else place(i);};});
+view.querySelectorAll('.task').forEach((b,i)=>b.classList.toggle('selected',selected===i));
+let used=Object.keys(placed).length;document.getElementById('count').textContent=`${used} / 8`;document.getElementById('bar').style.width=(used/8*100)+'%';
+document.getElementById('msg').textContent='配置を変更するには、置いた予定をタップしてください。空白はそのまま残せます。';
+}
+function finish(){
+let used=Object.keys(placed).length;
+let names=[...new Set(Object.values(placed).map(p=>window.currentTasks[p.task][0]))];
+let line=used===0?'何も予定しない一日も、一日です。':used<4?'余白の多い一日になりました。':used===8?'予定で満たされた一日になりました。':'いくつかの予定と、いくつかの余白が残りました。';
+view.innerHTML=`<div class="center"><div class="kicker">DAY COMPLETE</div><h1>一日は終わりました。</h1><p class="lead" style="margin:10px auto">${line}</p><section class="panel"><div class="kicker">TODAY'S TRACE</div><p style="line-height:2;color:#c6d0ce;font-size:13px">${names.length?names.join('　/　'):'予定なし'}</p><div class="note">達成率はありません。<br>この一日を、良いとも悪いとも評価しません。</div></section><button class="primary" id="again">もう一度</button> <button class="secondary" id="menu">メニューへ</button></div>`;
+document.getElementById('again').onclick=()=>puzzle();document.getElementById('menu').onclick=home;
+}
+function idle(){
+elapsed=0;view.innerHTML=`<div class="center"><div class="kicker">UNSCHEDULED</div><h1>何も予定されていない。</h1><p class="lead" style="margin:10px auto">ここには締め切りも、達成条件もありません。<br>画面を閉じても、この時間は失われません。</p><div class="scene"><div class="moon"></div><div class="bench"></div><div class="stationline"></div></div><div class="bigtime" id="clock">00:00</div><div class="muted" style="font-size:11px">ここに留まった時間</div><div class="actions" style="justify-content:center"><button class="secondary" id="observe">景色を見る</button><button class="secondary" id="leave">席を立つ</button></div><div class="message" id="idlemsg">夜の公園。遠くで電車の音がしています。</div></div>`;
+idleStart=Date.now();idleTimer=setInterval(()=>{elapsed=Math.floor((Date.now()-idleStart)/1000);let c=document.getElementById('clock');if(c)c.textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');},1000);
+document.getElementById('observe').onclick=()=>{let a=['街灯が、少しだけ揺れています。','遠くの窓に、明かりがひとつあります。','風が吹いています。ベンチは動きません。','何かを見つける必要はありません。'];document.getElementById('idlemsg').textContent=a[Math.floor(Math.random()*a.length)];};
+document.getElementById('leave').onclick=()=>{clearInterval(idleTimer);view.innerHTML=`<div class="center"><div class="kicker">END</div><h1>それだけの時間。</h1><p class="lead" style="margin:12px auto">あなたは ${Math.floor(elapsed/60)}分 ${elapsed%60}秒、ここにいました。</p><p class="muted" style="font-size:12px">何かを得たかどうかは、記録されません。</p><button class="primary" id="menu">メニューへ</button></div>`;document.getElementById('menu').onclick=home;};
+}
+home();homeBtn.onclick=home;
+</script></body></html>
